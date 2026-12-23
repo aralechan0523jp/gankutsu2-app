@@ -6,7 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode 26
-        run: sudo xcode-select -s /Applications/Xcode_26.app/Contents/Developer || ls /Applications | grep Xcode
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$XCODE_APP" ]; then echo "Xcode 26 not found:"; ls /Applications | grep -i Xcode; exit 1; fi
+          echo "Using $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+          xcodebuild -version | grep -E '^Xcode 26\.'
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - run: npm ci
