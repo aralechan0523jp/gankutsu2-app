@@ -47,5 +47,7 @@
 	<true/>
 <key>CFBundleDevelopmentRegion</key><string>ja</string>
 <key>CFBundleLocalizations</key><array><string>ja</string></array>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 </dict>
 </plist>
